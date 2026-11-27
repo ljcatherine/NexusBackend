@@ -1,17 +1,17 @@
 <div align="center">
 
-<img src="assets/nexus-icon.svg" width="112" alt="Nexus Orbit N icon">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/readme/hero-light.svg">
+  <img src="assets/readme/hero-light.svg" alt="NexusBackend: The owner-only backend behind every Nexus app · Go, Workers, Python">
+</picture>
 
 # NexusBackend
 
+[![Gateway](https://img.shields.io/badge/gateway-Go-0B1430?style=flat-square&logo=go&logoColor=7CE8CA&labelColor=070C18)](gateway) [![Worker](https://img.shields.io/badge/worker-Cloudflare-0B1430?style=flat-square&logo=cloudflare&logoColor=F38020&labelColor=070C18)](cloudflare) [![Orchestrator](https://img.shields.io/badge/orchestrator-Python-0B1430?style=flat-square&logo=python&logoColor=9CBCFF&labelColor=070C18)](agent-orchestrator) [![Host](https://img.shields.io/badge/host-Debian-0B1430?style=flat-square&logo=debian&logoColor=E9EDF7&labelColor=070C18)](https://nexus.liamjc.dev/docs/backend/debian/) [![Nexus](https://img.shields.io/badge/part%20of-Nexus-0B1430?style=flat-square&labelColor=070C18)](https://github.com/ljcatherine/Nexus)
+
 **The owner-only backend behind every Nexus app.**<br>
 An authenticated AI and SSH gateway, the Cloudflare Worker in front of it, an agent orchestrator and a read-only workspace bridge. Nothing listens publicly.
-
-[![Gateway](https://img.shields.io/badge/gateway-Go-0B1430?style=flat-square&logo=go&logoColor=7CE8CA&labelColor=070C18)](gateway)
-[![Worker](https://img.shields.io/badge/worker-Cloudflare-0B1430?style=flat-square&logo=cloudflare&logoColor=F38020&labelColor=070C18)](cloudflare)
-[![Orchestrator](https://img.shields.io/badge/orchestrator-Python-0B1430?style=flat-square&logo=python&logoColor=9CBCFF&labelColor=070C18)](agent-orchestrator)
-[![Host](https://img.shields.io/badge/host-Debian-0B1430?style=flat-square&logo=debian&logoColor=E9EDF7&labelColor=070C18)](https://nexus.liamjc.dev/docs/backend/debian/)
-[![Nexus](https://img.shields.io/badge/part%20of-Nexus-0B1430?style=flat-square&labelColor=070C18)](https://github.com/ljcatherine/Nexus)
 
 [**Setup guide**](https://nexus.liamjc.dev/docs/backend/debian/) ·
 [Cloudflare](https://nexus.liamjc.dev/docs/backend/cloudflare/) ·
@@ -23,6 +23,19 @@ An authenticated AI and SSH gateway, the Cloudflare Worker in front of it, an ag
 </div>
 
 ---
+
+## Highlights
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/highlights-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/readme/highlights-light.svg">
+  <img src="assets/readme/highlights-light.svg" alt="NexusBackend at a glance: 3 checks per request; 0 inbound ports; :8787 gateway; 1 owner.">
+</picture>
+
+- **3 independent checks** on every request: Cloudflare Access, the Worker, then the gateway.
+- **0 inbound ports:** the tunnel is outbound-only, so the server opens none.
+- **Loopback only:** the gateway, orchestrator, workspace agent and panel bind to `127.0.0.1`.
+- **Secrets stay on the server.**
 
 ## How it fits together
 
