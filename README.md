@@ -39,39 +39,11 @@ An authenticated AI and SSH gateway, the Cloudflare Worker in front of it, an ag
 
 ## How it fits together
 
-```mermaid
-flowchart LR
-    subgraph Apps
-        I["📱 NexusiOS"]
-        D["🖥️ Nexus Desktop"]
-        O["🌐 Nexus Online"]
-    end
-
-    subgraph CF["Cloudflare"]
-        A["Access<br/>owner-only sign-in"]
-        W["nexus-gateway Worker<br/>fixed routes"]
-        M["minecraft.* hostname<br/>panel only"]
-    end
-
-    subgraph DEB["Debian · loopback only"]
-        T["cloudflared tunnel"]
-        G["Gateway :8787"]
-        OR["Orchestrator :8897"]
-        WA["Workspace agent :8896"]
-        P["Minecraft panel :8080"]
-    end
-
-    AI["PS5 · NexusAI"]
-    H["SSH targets"]
-
-    I & D & O --> A --> W --> T --> G
-    A --> M --> T
-    G --> OR --> WA
-    G --> AI
-    OR --> AI
-    G -- "SSH relay<br/>server-held key" --> H
-    G --> P
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/architecture-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/readme/architecture-light.svg">
+  <img src="assets/readme/architecture-light.svg" alt="NexusiOS, Nexus Desktop and Nexus Online sign in through Cloudflare Access, which routes to the nexus-gateway Worker, or to the minecraft hostname for the panel only. Both reach the cloudflared tunnel and then the Gateway on Debian, bound to loopback. The Gateway talks to the Orchestrator, the Workspace agent, the Minecraft panel, NexusAI on the PS5, and SSH targets through a relay with a server-held key.">
+</picture>
 
 Every request passes three independent checks: **Cloudflare Access** signs you in, the
 **Worker** confirms the Access audience and owner email, and the **gateway** verifies the

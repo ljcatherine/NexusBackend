@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="490" viewBox="0 0 1200 490" role="img" aria-label="NexusiOS, Nexus Desktop and Nexus Online sign in through Cloudflare Access, which routes to the nexus-gateway Worker, or to the minecraft hostname for the panel only. Both reach the cloudflared tunnel and then the Gateway on Debian, bound to loopback. The Gateway talks to the Orchestrator, the Workspace agent, the Minecraft panel, NexusAI on the PS5, and SSH targets through a relay with a server-held key.">
+<title>How the Nexus backend fits together</title>
+<rect width="1200" height="490" rx="14" fill="#0b1430"/>
+<rect x="0.5" y="0.5" width="1199" height="489" rx="14" fill="none" stroke="#1d3566"/>
+<circle cx="48" cy="47" r="6" fill="#7ce8ca"><animate attributeName="opacity" values="1;0.25;1" dur="1.6s" repeatCount="indefinite"/></circle>
+<text x="64" y="52" font-family="Segoe UI Variable Display, Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="13" letter-spacing="1.5" fill="#8fa0c8">NEXUSBACKEND · ARCHITECTURE</text>
+<rect x="30" y="60" width="200" height="300" rx="12" fill="none" stroke="#1d3566" stroke-width="1.5" stroke-dasharray="4 6"/>
+<text x="46" y="84" font-family="Segoe UI Variable Display, Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="12" letter-spacing="1.5" fill="#8fa0c8">APPS</text>
+<rect x="270" y="60" width="200" height="300" rx="12" fill="none" stroke="#1d3566" stroke-width="1.5" stroke-dasharray="4 6"/>
+<text x="286" y="84" font-family="Segoe UI Variable Display, Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="12" letter-spacing="1.5" fill="#8fa0c8">CLOUDFLARE</text>
+<rect x="510" y="60" width="480" height="410" rx="12" fill="none" stroke="#1d3566" stroke-width="1.5" stroke-dasharray="4 6"/>
+<text x="526" y="84" font-family="Segoe UI Variable Display, Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="12" letter-spacing="1.5" fill="#8fa0c8">DEBIAN · LOOPBACK ONLY</text>
+<path id="e0" d="M215 131 L250 131 L250 221 L285 221" fill="none" stroke="#7ce8ca" stroke-width="2" stroke-opacity="0.45"/>
+<path id="e1" d="M215 221 L285 221" fill="none" stroke="#7ce8ca" stroke-width="2" stroke-opacity="0.45"/>
+<path id="e2" d="M215 311 L250 311 L250 221 L285 221" fill="none" stroke="#7ce8ca" stroke-width="2" stroke-opacity="0.45"/>
+<path id="e3" d="M370 190 L370 162" fill="none" stroke="#7ce8ca" stroke-width="2" stroke-opacity="0.45"/>
+<path id="e4" d="M370 252 L370 280" fill="none" stroke="#7ce8ca" stroke-width="2" stroke-opacity="0.45"/>
+<path id="e5" d="M455 131 L490 131 L490 221 L525 221" fill="none" stroke="#7ce8ca" stroke-width="2" stroke-opacity="0.45"/>
+<path id="e6" d="M455 311 L490 311 L490 221 L525 221" fill="none" stroke="#7ce8ca" stroke-width="2" stroke-opacity="0.45"/>
+<path id="e7" d="M620 252 L620 300" fill="none" stroke="#7ce8ca" stroke-width="2" stroke-opacity="0.45"/>
+<path id="e8" d="M715 331 L742 331 L742 121 L770 121" fill="none" stroke="#7ce8ca" stroke-width="2" stroke-opacity="0.45"/>
+<path id="e9" d="M865 152 L865 180" fill="none" stroke="#7ce8ca" stroke-width="2" stroke-opacity="0.45"/>
+<path id="e10" d="M715 331 L742 331 L742 411 L770 411" fill="none" stroke="#7ce8ca" stroke-width="2" stroke-opacity="0.45"/>
+<path id="e11" d="M715 331 L985 331 L985 239 L1020 239" fill="none" stroke="#7ce8ca" stroke-width="2" stroke-opacity="0.45"/>
+<path id="e12" d="M960 121 L1000 121 L1000 223 L1020 223" fill="none" stroke="#7ce8ca" stroke-width="2" stroke-opacity="0.45"/>
+<path id="e13" d="M715 331 L985 331 L985 371 L1020 371" fill="none" stroke="#7ce8ca" stroke-width="2" stroke-opacity="0.45"/>
+<rect x="45" y="100" width="170" height="62" rx="10" fill="#111d40" stroke="#1d3566" stroke-width="1.5"/>
+<text x="130.0" y="136" text-anchor="middle" font-family="Segoe UI Variable Display, Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e9edf7">NexusiOS</text>
+<rect x="45" y="190" width="170" height="62" rx="10" fill="#111d40" stroke="#1d3566" stroke-width="1.5"/>
+<text x="130.0" y="226" text-anchor="middle" font-family="Segoe UI Variable Display, Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e9edf7">Nexus Desktop</text>
+<rect x="45" y="280" width="170" height="62" rx="10" fill="#111d40" stroke="#1d3566" stroke-width="1.5"/>
+<text x="130.0" y="316" text-anchor="middle" font-family="Segoe UI Variable Display, Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e9edf7">Nexus Online</text>
+<rect x="285" y="100" width="170" height="62" rx="10" fill="#111d40" stroke="#1d3566" stroke-width="1.5"/>
+<text x="370.0" y="128" text-anchor="middle" font-family="Segoe UI Variable Display, Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e9edf7">nexus-gateway Worker</text>
+<text x="370.0" y="147" text-anchor="middle" font-family="Segoe UI Variable Display, Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#8fa0c8">fixed routes</text>
+<rect x="285" y="190" width="170" height="62" rx="10" fill="#111d40" stroke="#7ce8ca" stroke-width="2"/>
+<text x="370.0" y="218" text-anchor="middle" font-family="Segoe UI Variable Display, Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e9edf7">Access</text>
+<text x="370.0" y="237" text-anchor="middle" font-family="Segoe UI Variable Display, Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#8fa0c8">owner-only sign-in</text>
+<rect x="285" y="280" width="170" height="62" rx="10" fill="#111d40" stroke="#1d3566" stroke-width="1.5"/>
+<text x="370.0" y="308" text-anchor="middle" font-family="Segoe UI Variable Display, Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e9edf7">minecraft.* hostname</text>
+<text x="370.0" y="327" text-anchor="middle" font-family="Segoe UI Variable Display, Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#8fa0c8">panel only</text>
+<rect x="525" y="190" width="190" height="62" rx="10" fill="#111d40" stroke="#1d3566" stroke-width="1.5"/>
+<text x="620.0" y="226" text-anchor="middle" font-family="Segoe UI Variable Display, Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e9edf7">cloudflared tunnel</text>
+<rect x="525" y="300" width="190" height="62" rx="10" fill="#111d40" stroke="#7ce8ca" stroke-width="2"/>
+<text x="620.0" y="328" text-anchor="middle" font-family="Segoe UI Variable Display, Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e9edf7">Gateway</text>
+<text x="620.0" y="347" text-anchor="middle" font-family="Segoe UI Variable Display, Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#8fa0c8">:8787</text>
+<rect x="770" y="90" width="190" height="62" rx="10" fill="#111d40" stroke="#1d3566" stroke-width="1.5"/>
+<text x="865.0" y="118" text-anchor="middle" font-family="Segoe UI Variable Display, Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e9edf7">Orchestrator</text>
+<text x="865.0" y="137" text-anchor="middle" font-family="Segoe UI Variable Display, Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#8fa0c8">:8897</text>
+<rect x="770" y="180" width="190" height="62" rx="10" fill="#111d40" stroke="#1d3566" stroke-width="1.5"/>
+<text x="865.0" y="208" text-anchor="middle" font-family="Segoe UI Variable Display, Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e9edf7">Workspace agent</text>
+<text x="865.0" y="227" text-anchor="middle" font-family="Segoe UI Variable Display, Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#8fa0c8">:8896</text>
+<rect x="770" y="380" width="190" height="62" rx="10" fill="#111d40" stroke="#1d3566" stroke-width="1.5"/>
+<text x="865.0" y="408" text-anchor="middle" font-family="Segoe UI Variable Display, Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e9edf7">Minecraft panel</text>
+<text x="865.0" y="427" text-anchor="middle" font-family="Segoe UI Variable Display, Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#8fa0c8">:8080</text>
+<rect x="1020" y="200" width="150" height="62" rx="10" fill="#111d40" stroke="#1d3566" stroke-width="1.5"/>
+<text x="1095.0" y="228" text-anchor="middle" font-family="Segoe UI Variable Display, Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e9edf7">PS5</text>
+<text x="1095.0" y="247" text-anchor="middle" font-family="Segoe UI Variable Display, Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#8fa0c8">NexusAI</text>
+<rect x="1020" y="340" width="150" height="62" rx="10" fill="#111d40" stroke="#1d3566" stroke-width="1.5"/>
+<text x="1095.0" y="368" text-anchor="middle" font-family="Segoe UI Variable Display, Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e9edf7">SSH targets</text>
+<text x="1095.0" y="387" text-anchor="middle" font-family="Segoe UI Variable Display, Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#8fa0c8">server-held key</text>
+<circle r="4.5" fill="#7ce8ca"><animateMotion dur="1.7s" begin="0.00s" repeatCount="indefinite" rotate="0"><mpath href="#e0"/></animateMotion></circle>
+<circle r="4.5" fill="#7ce8ca"><animateMotion dur="1.7s" begin="0.56s" repeatCount="indefinite" rotate="0"><mpath href="#e0"/></animateMotion></circle>
+<circle r="4.5" fill="#7ce8ca"><animateMotion dur="1.7s" begin="1.12s" repeatCount="indefinite" rotate="0"><mpath href="#e0"/></animateMotion></circle>
+<circle r="4.5" fill="#7ce8ca"><animateMotion dur="1.6s" begin="0.00s" repeatCount="indefinite" rotate="0"><mpath href="#e1"/></animateMotion></circle>
+<circle r="4.5" fill="#7ce8ca"><animateMotion dur="1.6s" begin="0.80s" repeatCount="indefinite" rotate="0"><mpath href="#e1"/></animateMotion></circle>
+<circle r="4.5" fill="#7ce8ca"><animateMotion dur="1.7s" begin="0.00s" repeatCount="indefinite" rotate="0"><mpath href="#e2"/></animateMotion></circle>
+<circle r="4.5" fill="#7ce8ca"><animateMotion dur="1.7s" begin="0.56s" repeatCount="indefinite" rotate="0"><mpath href="#e2"/></animateMotion></circle>
+<circle r="4.5" fill="#7ce8ca"><animateMotion dur="1.7s" begin="1.12s" repeatCount="indefinite" rotate="0"><mpath href="#e2"/></animateMotion></circle>
+<circle r="4.5" fill="#7ce8ca"><animateMotion dur="1.6s" begin="0.00s" repeatCount="indefinite" rotate="0"><mpath href="#e3"/></animateMotion></circle>
+<circle r="4.5" fill="#7ce8ca"><animateMotion dur="1.6s" begin="0.80s" repeatCount="indefinite" rotate="0"><mpath href="#e3"/></animateMotion></circle>
+<circle r="4.5" fill="#7ce8ca"><animateMotion dur="1.6s" begin="0.00s" repeatCount="indefinite" rotate="0"><mpath href="#e4"/></animateMotion></circle>
+<circle r="4.5" fill="#7ce8ca"><animateMotion dur="1.6s" begin="0.80s" repeatCount="indefinite" rotate="0"><mpath href="#e4"/></animateMotion></circle>
+<circle r="4.5" fill="#7ce8ca"><animateMotion dur="1.7s" begin="0.00s" repeatCount="indefinite" rotate="0"><mpath href="#e5"/></animateMotion></circle>
+<circle r="4.5" fill="#7ce8ca"><animateMotion dur="1.7s" begin="0.56s" repeatCount="indefinite" rotate="0"><mpath href="#e5"/></animateMotion></circle>
+<circle r="4.5" fill="#7ce8ca"><animateMotion dur="1.7s" begin="1.12s" repeatCount="indefinite" rotate="0"><mpath href="#e5"/></animateMotion></circle>
+<circle r="4.5" fill="#7ce8ca"><animateMotion dur="1.7s" begin="0.00s" repeatCount="indefinite" rotate="0"><mpath href="#e6"/></animateMotion></circle>
+<circle r="4.5" fill="#7ce8ca"><animateMotion dur="1.7s" begin="0.56s" repeatCount="indefinite" rotate="0"><mpath href="#e6"/></animateMotion></circle>
+<circle r="4.5" fill="#7ce8ca"><animateMotion dur="1.7s" begin="1.12s" repeatCount="indefinite" rotate="0"><mpath href="#e6"/></animateMotion></circle>
+<circle r="4.5" fill="#7ce8ca"><animateMotion dur="1.6s" begin="0.00s" repeatCount="indefinite" rotate="0"><mpath href="#e7"/></animateMotion></circle>
+<circle r="4.5" fill="#7ce8ca"><animateMotion dur="1.6s" begin="0.80s" repeatCount="indefinite" rotate="0"><mpath href="#e7"/></animateMotion></circle>
+<circle r="4.5" fill="#7ce8ca"><animateMotion dur="2.8s" begin="0.00s" repeatCount="indefinite" rotate="0"><mpath href="#e8"/></animateMotion></circle>
+<circle r="4.5" fill="#7ce8ca"><animateMotion dur="2.8s" begin="0.93s" repeatCount="indefinite" rotate="0"><mpath href="#e8"/></animateMotion></circle>
+<circle r="4.5" fill="#7ce8ca"><animateMotion dur="2.8s" begin="1.86s" repeatCount="indefinite" rotate="0"><mpath href="#e8"/></animateMotion></circle>
+<circle r="4.5" fill="#7ce8ca"><animateMotion dur="1.6s" begin="0.00s" repeatCount="indefinite" rotate="0"><mpath href="#e9"/></animateMotion></circle>
+<circle r="4.5" fill="#7ce8ca"><animateMotion dur="1.6s" begin="0.80s" repeatCount="indefinite" rotate="0"><mpath href="#e9"/></animateMotion></circle>
+<circle r="4.5" fill="#7ce8ca"><animateMotion dur="1.6s" begin="0.00s" repeatCount="indefinite" rotate="0"><mpath href="#e10"/></animateMotion></circle>
+<circle r="4.5" fill="#7ce8ca"><animateMotion dur="1.6s" begin="0.80s" repeatCount="indefinite" rotate="0"><mpath href="#e10"/></animateMotion></circle>
+<circle r="4.5" fill="#7ce8ca"><animateMotion dur="4.2s" begin="0.00s" repeatCount="indefinite" rotate="0"><mpath href="#e11"/></animateMotion></circle>
+<circle r="4.5" fill="#7ce8ca"><animateMotion dur="4.2s" begin="1.39s" repeatCount="indefinite" rotate="0"><mpath href="#e11"/></animateMotion></circle>
+<circle r="4.5" fill="#7ce8ca"><animateMotion dur="4.2s" begin="2.79s" repeatCount="indefinite" rotate="0"><mpath href="#e11"/></animateMotion></circle>
+<circle r="4.5" fill="#7ce8ca"><animateMotion dur="1.7s" begin="0.00s" repeatCount="indefinite" rotate="0"><mpath href="#e12"/></animateMotion></circle>
+<circle r="4.5" fill="#7ce8ca"><animateMotion dur="1.7s" begin="0.57s" repeatCount="indefinite" rotate="0"><mpath href="#e12"/></animateMotion></circle>
+<circle r="4.5" fill="#7ce8ca"><animateMotion dur="1.7s" begin="1.14s" repeatCount="indefinite" rotate="0"><mpath href="#e12"/></animateMotion></circle>
+<circle r="4.5" fill="#7ce8ca"><animateMotion dur="3.6s" begin="0.00s" repeatCount="indefinite" rotate="0"><mpath href="#e13"/></animateMotion></circle>
+<circle r="4.5" fill="#7ce8ca"><animateMotion dur="3.6s" begin="1.21s" repeatCount="indefinite" rotate="0"><mpath href="#e13"/></animateMotion></circle>
+<circle r="4.5" fill="#7ce8ca"><animateMotion dur="3.6s" begin="2.42s" repeatCount="indefinite" rotate="0"><mpath href="#e13"/></animateMotion></circle>
+</svg>
